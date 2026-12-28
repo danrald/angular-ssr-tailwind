@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NavigationService } from '../../services/navigation.service';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-settings',
@@ -10,6 +11,7 @@ import { NavigationService } from '../../services/navigation.service';
 })
 export class SettingsComponent {
   readonly navService = inject(NavigationService);
+  readonly themeService = inject(ThemeService);
 
   readonly savedMessage = signal<string | null>(null);
   readonly ssrCacheEnabled = signal<boolean>(true);

@@ -1,36 +1,55 @@
 <div class="space-y-6">
   <!-- Page Header -->
   <div>
-    <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Application Settings</h1>
-    <p class="text-xs text-slate-500 dark:text-slate-400">Configure layout behavior, SSR caching policies, and navigation preferences</p>
+    <h1 class="text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-100">Application Settings</h1>
+    <p class="text-xs text-stone-500 dark:text-stone-400">Configure layout behavior, appearance, SSR caching policies, and navigation preferences</p>
   </div>
 
   @if (savedMessage()) {
-    <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-800 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-300">
+    <div class="border border-green-300 bg-green-50 p-3 text-xs font-semibold text-green-900 dark:border-green-800 dark:bg-green-950/50 dark:text-green-300">
       {{ savedMessage() }}
     </div>
   }
 
   <!-- Layout Controls Card -->
-  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-    <h2 class="text-base font-bold text-slate-900 dark:text-white">Navigation & Sidebar Preferences</h2>
-    <p class="text-xs text-slate-500 dark:text-slate-400">Manage how the sidebar behaves across responsive viewports</p>
+  <div class="border border-stone-300 bg-white p-6 dark:border-stone-800 dark:bg-stone-900">
+    <h2 class="text-base font-bold text-stone-900 dark:text-stone-100">Appearance & Navigation</h2>
+    <p class="text-xs text-stone-500 dark:text-stone-400">Manage color theme and how the sidebar behaves across responsive viewports</p>
 
-    <div class="mt-6 divide-y divide-slate-100 dark:divide-slate-800">
+    <div class="mt-6 divide-y divide-stone-200 dark:divide-stone-800">
+      <!-- Setting: Dark Mode -->
+      <div class="flex items-center justify-between py-4">
+        <div>
+          <h4 class="text-sm font-semibold text-stone-900 dark:text-stone-100">Dark Mode</h4>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Switch between warm paper light mode and espresso-charcoal dark mode</p>
+        </div>
+        <button
+          type="button"
+          (click)="themeService.toggle()"
+          class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-orange-800 focus:ring-offset-2 dark:focus:ring-offset-stone-900"
+          [ngClass]="themeService.isDark() ? 'bg-orange-700' : 'bg-stone-300 dark:bg-stone-700'"
+        >
+          <span
+            class="pointer-events-none inline-block h-5 w-5 transform bg-white shadow-sm ring-0 transition duration-200 ease-in-out"
+            [ngClass]="themeService.isDark() ? 'translate-x-5' : 'translate-x-0'"
+          ></span>
+        </button>
+      </div>
+
       <!-- Setting 1: Visibility -->
       <div class="flex items-center justify-between py-4">
         <div>
-          <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Sidebar Visibility</h4>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Show or hide the desktop side navigation bar completely</p>
+          <h4 class="text-sm font-semibold text-stone-900 dark:text-stone-100">Sidebar Visibility</h4>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Show or hide the desktop side navigation bar completely</p>
         </div>
         <button
           type="button"
           (click)="navService.toggleSidebarVisibility()"
-          class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2"
-          [ngClass]="navService.isSidebarVisible() ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-700'"
+          class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-orange-800 focus:ring-offset-2 dark:focus:ring-offset-stone-900"
+          [ngClass]="navService.isSidebarVisible() ? 'bg-orange-800 dark:bg-orange-700' : 'bg-stone-300 dark:bg-stone-700'"
         >
           <span
-            class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out"
+            class="pointer-events-none inline-block h-5 w-5 transform bg-white shadow-sm ring-0 transition duration-200 ease-in-out"
             [ngClass]="navService.isSidebarVisible() ? 'translate-x-5' : 'translate-x-0'"
           ></span>
         </button>
@@ -39,17 +58,17 @@
       <!-- Setting 2: Rail Collapse -->
       <div class="flex items-center justify-between py-4">
         <div>
-          <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Compact Icon Rail Mode</h4>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Collapse the sidebar into an icon-only strip to maximize main content workspace</p>
+          <h4 class="text-sm font-semibold text-stone-900 dark:text-stone-100">Compact Icon Rail Mode</h4>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Collapse the sidebar into an icon-only strip to maximize main content workspace</p>
         </div>
         <button
           type="button"
           (click)="navService.toggleSidebarCollapse()"
-          class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2"
-          [ngClass]="navService.isSidebarCollapsed() ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-700'"
+          class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-orange-800 focus:ring-offset-2 dark:focus:ring-offset-stone-900"
+          [ngClass]="navService.isSidebarCollapsed() ? 'bg-orange-800 dark:bg-orange-700' : 'bg-stone-300 dark:bg-stone-700'"
         >
           <span
-            class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out"
+            class="pointer-events-none inline-block h-5 w-5 transform bg-white shadow-sm ring-0 transition duration-200 ease-in-out"
             [ngClass]="navService.isSidebarCollapsed() ? 'translate-x-5' : 'translate-x-0'"
           ></span>
         </button>
@@ -58,25 +77,25 @@
   </div>
 
   <!-- SSR Engine Controls Card -->
-  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-    <h2 class="text-base font-bold text-slate-900 dark:text-white">Server-Side Rendering Options</h2>
-    <p class="text-xs text-slate-500 dark:text-slate-400">Configure Angular SSR Engine optimizations</p>
+  <div class="border border-stone-300 bg-white p-6 dark:border-stone-800 dark:bg-stone-900">
+    <h2 class="text-base font-bold text-stone-900 dark:text-stone-100">Server-Side Rendering Options</h2>
+    <p class="text-xs text-stone-500 dark:text-stone-400">Configure Angular SSR Engine optimizations</p>
 
-    <div class="mt-6 divide-y divide-slate-100 dark:divide-slate-800">
+    <div class="mt-6 divide-y divide-stone-200 dark:divide-stone-800">
       <!-- Setting 1: SSR Cache -->
       <div class="flex items-center justify-between py-4">
         <div>
-          <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Edge Static Caching</h4>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Cache pre-rendered route responses at the Express reverse proxy layer</p>
+          <h4 class="text-sm font-semibold text-stone-900 dark:text-stone-100">Edge Static Caching</h4>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Cache pre-rendered route responses at the Express reverse proxy layer</p>
         </div>
         <button
           type="button"
           (click)="toggleSsrCache()"
-          class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2"
-          [ngClass]="ssrCacheEnabled() ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-700'"
+          class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-orange-800 focus:ring-offset-2 dark:focus:ring-offset-stone-900"
+          [ngClass]="ssrCacheEnabled() ? 'bg-orange-800 dark:bg-orange-700' : 'bg-stone-300 dark:bg-stone-700'"
         >
           <span
-            class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out"
+            class="pointer-events-none inline-block h-5 w-5 transform bg-white shadow-sm ring-0 transition duration-200 ease-in-out"
             [ngClass]="ssrCacheEnabled() ? 'translate-x-5' : 'translate-x-0'"
           ></span>
         </button>
@@ -85,17 +104,17 @@
       <!-- Setting 2: Event Replay -->
       <div class="flex items-center justify-between py-4">
         <div>
-          <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Hydration Event Replay</h4>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Buffer user clicks and interactions during hydration and replay them seamlessly</p>
+          <h4 class="text-sm font-semibold text-stone-900 dark:text-stone-100">Hydration Event Replay</h4>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Buffer user clicks and interactions during hydration and replay them seamlessly</p>
         </div>
         <button
           type="button"
           (click)="toggleEventReplay()"
-          class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2"
-          [ngClass]="eventReplayEnabled() ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-700'"
+          class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-orange-800 focus:ring-offset-2 dark:focus:ring-offset-stone-900"
+          [ngClass]="eventReplayEnabled() ? 'bg-orange-800 dark:bg-orange-700' : 'bg-stone-300 dark:bg-stone-700'"
         >
           <span
-            class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out"
+            class="pointer-events-none inline-block h-5 w-5 transform bg-white shadow-sm ring-0 transition duration-200 ease-in-out"
             [ngClass]="eventReplayEnabled() ? 'translate-x-5' : 'translate-x-0'"
           ></span>
         </button>

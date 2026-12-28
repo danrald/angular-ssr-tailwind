@@ -4,6 +4,7 @@ import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { NavigationService } from './services/navigation.service';
+import { ThemeService } from './services/theme.service';
 
 @Component({
   selector: 'app-root',
@@ -14,4 +15,5 @@ import { NavigationService } from './services/navigation.service';
 })
 export class App {
   readonly navService = inject(NavigationService);
+  readonly themeService = inject(ThemeService);
 }

@@ -16,8 +16,8 @@ export class AnalyticsComponent {
   ];
 
   readonly latencyComparison = [
-    { framework: 'Angular SSR (Current)', latency: 24, percentage: 20, color: 'bg-indigo-600' },
-    { framework: 'Standard SPA (Client Render)', latency: 120, percentage: 85, color: 'bg-slate-400' },
-    { framework: 'Traditional MPA', latency: 65, percentage: 48, color: 'bg-slate-500' }
+    { framework: 'Angular SSR (Current)', latency: 24, percentage: 20, color: 'bg-orange-800 dark:bg-orange-600' },
+    { framework: 'Standard SPA (Client Render)', latency: 120, percentage: 85, color: 'bg-stone-400 dark:bg-stone-600' },
+    { framework: 'Traditional MPA', latency: 65, percentage: 48, color: 'bg-stone-600 dark:bg-stone-500' }
   ];
 }

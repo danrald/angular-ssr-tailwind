@@ -41,7 +41,7 @@ export class SidebarComponent {
           path: '/analytics',
           icon: 'analytics',
           badge: 'Live',
-          badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
+          badgeColor: 'bg-orange-50 text-orange-900 dark:bg-orange-950/60 dark:text-orange-300 border border-orange-200 dark:border-orange-800'
         },
         {
           label: 'Projects',
