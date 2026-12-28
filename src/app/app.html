@@ -1,0 +1,36 @@
+<div class="min-h-screen bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100 flex flex-col">
+  <!-- Top Navigation Bar -->
+  <app-navbar></app-navbar>
+
+  <div class="relative flex flex-1">
+    <!-- Collapsible / Hideable Side Navigation -->
+    <app-sidebar></app-sidebar>
+
+    <!-- Main Content Area -->
+    <main
+      [class.lg:pl-64]="navService.isSidebarVisible() && !navService.isSidebarCollapsed()"
+      [class.lg:pl-20]="navService.isSidebarVisible() && navService.isSidebarCollapsed()"
+      [class.lg:pl-0]="!navService.isSidebarVisible()"
+      class="flex flex-1 flex-col transition-all duration-300 ease-in-out w-full min-w-0"
+    >
+      <div class="flex-1 px-4 py-6 sm:px-6 lg:px-8 max-w-7xl w-full mx-auto">
+        <!-- Routed View Outlet -->
+        <router-outlet></router-outlet>
+      </div>
+
+      <!-- App Footer -->
+      <footer class="mt-auto border-t border-slate-200 bg-white/60 py-4 px-6 text-center text-xs text-slate-500 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
+            <span>Angular SSR application with Tailwind CSS</span>
+          </div>
+          <div class="flex items-center gap-4 text-[11px]">
+            <span>Server: Node Express 5</span>
+            <span>Client: Event Replay Hydration</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>
